@@ -1,1 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claire Eusterwiemann | Portfolio</title>
+  <meta
+    name="description"
+    content="Claire Eusterwiemann - work experience, skills, projects, and education."
+  />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --border: #e5e7eb;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --max-width: 1100px;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--accent-dark);
+    }
+
+    .container {
+      width: min(92%, var(--max-width));
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #dbeafe, #eff6ff, #ffffff);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      padding: 4rem 0 3rem;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 700px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-list {
+      list-style: none;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .contact-list li {
+      color: var(--muted);
+    }
+
+    .button-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 1.2rem;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    main {
+      padding: 3rem 0 4rem;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      max-width: 760px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .experience-grid,
+    .project-grid,
+    .skills-grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .job {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .job h3,
+    .project-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .job .company,
+    .project-card .project-type {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .job .date,
+    .education-date {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .job ul,
+    .project-card ul {
+      padding-left: 1.2rem;
+    }
+
+    .job li,
+    .project-card li {
+      margin-bottom: 0.5rem;
+    }
+
+    .skills-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .skill-card h3 {
+      margin-bottom: 0.8rem;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .tag {
+      background: #eff6ff;
+      color: var(--accent-dark);
+      padding: 0.5rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .project-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .project-card p {
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .education-card h3 {
+      margin-bottom: 0.4rem;
+    }
+
+    .education-card p {
+      margin-bottom: 0.4rem;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 0 3rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .skills-grid,
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding-top: 2.5rem;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+      }
+
+      .job-header {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav class="nav">
+        <div class="brand">Claire Eusterwiemann</div>
+        <div class="nav-links">
+          <a href="#experience">Experience</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#education">Education</a>
+        </div>
+      </nav>
+
+      <section class="hero">
+        <div>
+          <h1>Business Student Building Experience Through Service, Administration, and Leadership</h1>
+          <p>
+            I’m Claire Eusterwiemann, a University of Nebraska–Lincoln student
+            studying Business Administration with a major in Business & Law.
+            My background includes administrative support, customer service,
+            bookkeeping assistance, healthcare service, and campus involvement.
+          </p>
+          <div class="button-group">
+            <a class="btn btn-primary" href="#experience">View Experience</a>
+            <a class="btn btn-secondary" href="mailto:ceusterwiemann2@unl.edu">Contact Me</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <ul class="contact-list">
+            <li><strong>Location:</strong> Gretna, Nebraska</li>
+            <li><strong>Email:</strong> <a href="mailto:ceusterwiemann2@unl.edu">ceusterwiemann2@unl.edu</a></li>
+            <li><strong>Phone:</strong> <a href="tel:14023056551">(402) 305-6551</a></li>
+            <li><strong>School:</strong> University of Nebraska–Lincoln</li>
+            <li><strong>Major:</strong> Business &amp; Law</li>
+            <li><strong>Graduation:</strong> May 2028</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="experience">
+      <h2 class="section-title">Work Experience</h2>
+      <p class="section-subtitle">
+        My experience includes administrative operations, bookkeeping support,
+        warranty coordination, patient care, and day-to-day service roles that
+        require communication, organization, and attention to detail.
+      </p>
+
+      <div class="experience-grid">
+        <article class="card job">
+          <div class="job-header">
+            <div>
+              <h3>Administrative Assistant</h3>
+              <div class="company">Ty’s Outdoor Power &amp; Service · Gretna, NE</div>
+            </div>
+            <div class="date">June 2025 – Present</div>
+          </div>
+          <ul>
+            <li>Perform daily office tasks including filing, data entry, answering phones, and customer communication.</li>
+            <li>Support bookkeeping functions such as processing invoices, reconciling receipts, and organizing financial documents.</li>
+            <li>Verify and file warranty claims in a timely and accurate manner.</li>
+            <li>Maintain warranty records, track claim status, and ensure proper documentation is collected.</li>
+          </ul>
+        </article>
+
+        <article class="card job">
+          <div class="job-header">
+            <div>
+              <h3>Certified Nursing Assistant (CNA)</h3>
+              <div class="company">Immanuel Lakeside · Omaha, NE</div>
+            </div>
+            <div class="date">February 2023 – May 2024</div>
+          </div>
+          <ul>
+            <li>Aided 15 to 30 patients each day with daily activities such as bathing, dressing, and eating while prioritizing communication and safety.</li>
+            <li>Monitored and recorded vital signs including blood pressure and temperature.</li>
+            <li>Supported resident mobility by helping with transfers and positioning.</li>
+            <li>Maintained clean and sanitary resident rooms to help reduce the spread of illness.</li>
+            <li>Served meals while ensuring dietary needs were met through healthy and nutritious choices.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2 class="section-title">Skills</h2>
+      <p class="section-subtitle">
+        These are the main strengths reflected across my academic, workplace,
+        and service experiences.
+      </p>
+
+      <div class="skills-grid">
+        <article class="card skill-card">
+          <h3>Administrative Skills</h3>
+          <div class="tag-list">
+            <span class="tag">Data Entry</span>
+            <span class="tag">Filing</span>
+            <span class="tag">Office Support</span>
+            <span class="tag">Phone Communication</span>
+            <span class="tag">Record Organization</span>
+            <span class="tag">Scheduling Support</span>
+          </div>
+        </article>
+
+        <article class="card skill-card">
+          <h3>Business & Service Skills</h3>
+          <div class="tag-list">
+            <span class="tag">Customer Communication</span>
+            <span class="tag">Bookkeeping Support</span>
+            <span class="tag">Invoice Processing</span>
+            <span class="tag">Receipt Reconciliation</span>
+            <span class="tag">Warranty Coordination</span>
+            <span class="tag">Attention to Detail</span>
+          </div>
+        </article>
+
+        <article class="card skill-card">
+          <h3>Personal Strengths</h3>
+          <div class="tag-list">
+            <span class="tag">Leadership</span>
+            <span class="tag">Teamwork</span>
+            <span class="tag">Communication</span>
+            <span class="tag">Patient Care</span>
+            <span class="tag">Reliability</span>
+            <span class="tag">Organization</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title">Projects & Highlights</h2>
+      <p class="section-subtitle">
+        Since your resume focuses more on experience than formal project titles,
+        this section turns your real work into portfolio-style project highlights.
+      </p>
+
+      <div class="project-grid">
+        <article class="card project-card">
+          <div class="project-type">Operations Project</div>
+          <h3>Administrative Workflow Support</h3>
+          <p>
+            Supported the daily operations of a service business by helping keep
+            office systems organized and responsive.
+          </p>
+          <ul>
+            <li>Managed filing, data entry, and phone communication.</li>
+            <li>Helped maintain organized records for smoother daily operations.</li>
+            <li>Contributed to a more efficient office environment through consistency and detail.</li>
+          </ul>
+        </article>
+
+        <article class="card project-card">
+          <div class="project-type">Finance Support Project</div>
+          <h3>Bookkeeping & Document Organization</h3>
+          <p>
+            Assisted with bookkeeping-related tasks that supported financial
+            organization and day-to-day business accuracy.
+          </p>
+          <ul>
+            <li>Processed invoices and reconciled receipts.</li>
+            <li>Organized financial documents for easier tracking and reference.</li>
+            <li>Supported accurate back-office business functions.</li>
+          </ul>
+        </article>
+
+        <article class="card project-card">
+          <div class="project-type">Process Improvement Project</div>
+          <h3>Warranty Claim Coordination</h3>
+          <p>
+            Helped oversee warranty documentation and tracking to support
+            accurate claim submission and follow-up.
+          </p>
+          <ul>
+            <li>Verified and filed warranty claims promptly.</li>
+            <li>Tracked claim status and maintained supporting records.</li>
+            <li>Ensured documentation was complete and properly collected.</li>
+          </ul>
+        </article>
+
+        <article class="card project-card">
+          <div class="project-type">Leadership & Involvement</div>
+          <h3>Alpha Chi Omega Recruitment & Philanthropy</h3>
+          <p>
+            Contributed to chapter engagement through member participation,
+            recruitment support, and philanthropy events.
+          </p>
+          <ul>
+            <li>Attended weekly meetings and stayed engaged with chapter updates.</li>
+            <li>Planned and attended 3–5 philanthropy events each semester.</li>
+            <li>Helped organize Omaha recruitment and support member matching.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2 class="section-title">Education</h2>
+      <div class="card education-card">
+        <h3>University of Nebraska–Lincoln</h3>
+        <div class="education-date">Lincoln, NE · Bachelor of Science in Business Administration · May 2028</div>
+        <p><strong>Major:</strong> Business &amp; Law</p>
+        <p><strong>Cumulative GPA:</strong> 3.3 / 4.00</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Claire Eusterwiemann. Built for GitHub Pages.</p>
+    </div>
+  </footer>
+</body>
+</html>
